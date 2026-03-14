@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperJogos - Assine</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <header>
+        <div>
+            <a href="index2.html">
+                <h1>HyperJogos</h1>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index2.html">Início</a></li>
+                <li class="menu-dropdown">
+                    <a href="#">Categorias</a>
+                    <ul class="dropdown">
+                        <li><a href="categorias/acao.html">Ação e Aventura</a></li>
+                        <li><a href="categorias/classicos.html">Clássico</a></li>
+                        <li><a href="categorias/familia.html">Família e Crianças</a></li>
+                        <li><a href="categorias/indie.html">Indie</a></li>
+                        <li><a href="categorias/plataforma.html">Jogo de Plataforma</a></li>
+                        <li><a href="categorias/puzzle.html">Puzzle / Desafios</a></li>
+                        <li><a href="categorias/classicos.html">Corrida e Voo</a></li>
+                        <li><a href="categorias/rpg.html">RPG</a></li>
+                        <li><a href="categorias/fps.html">FPS</a></li>
+                        <li><a href="categorias/simulacao.html">Simulação</a></li>
+                        <li><a href="categorias/estrategia.html">Estratégia</a></li>
+                        <li><a href="categorias/esportes.html">Esportes</a></li>
+                    </ul>
+                </li>
+                <li><a href="todosjogos.html">Todos os Jogos</a></li>
+                <li><a href="assinar.html">Assine</a></li>
+                <li><a href="suporte.html">Suporte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="conteudo-formulario">
+        <h1>Crie a sua Conta</h1>
+        <p>Preencha os dados abaixo e comece a jogar agora mesmo!</p>
+        
+        <div class="container-form">
+            <form action="#" method="POST">
+                
+                <div class="grupo-input">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" placeholder="Introduza o seu nome" required>
+                </div>
+                
+                <div class="grupo-input">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" placeholder="Introduza o seu e-mail" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="senha">Palavra-passe:</label>
+                    <input type="password" id="senha" name="senha" placeholder="Crie uma palavra-passe" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="plano">Selecione o Plano:</label>
+                    <select id="plano" name="plano" required>
+                        <option value="" disabled selected>Escolha uma opção...</option>
+                        <option value="basico">Plano Básico (Até 3 jogos) - R$ --,--</option>
+                        <option value="plus">Plano Plus (Até 10 jogos) - R$ --,--</option>
+                        <option value="hyper">Plano Hyper (Até 20 jogos) - R$ --,--</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="botao-enviar">Assinar Agora</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

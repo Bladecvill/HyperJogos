@@ -1,0 +1,454 @@
+/* ================= Reset Básico ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+}
+
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    overflow-x: hidden; /* Evita barra de rolagem horizontal na página inteira */
+}
+
+/* ================= Header e Navegação ================= */
+
+header {
+    border-bottom: #2bff00 2px solid;
+    background-color: #0f0f0f; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+header a {
+    text-decoration: none;
+    color: #2bff00;
+}
+
+header h1 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    font-style: bold;
+}
+
+nav > ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #127400; /* Cor ao passar o mouse */
+}
+
+/* ================= Menu Dropdown (Categorias) ================= */
+.menu-dropdown {
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: -10px;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #0f0f0f;
+    border: 2px solid #2bff00;
+    border-radius: 5px;
+    min-width: 200px;
+    flex-direction: column;
+    padding: 10px 0;
+    z-index: 100;
+    list-style: none;
+}
+
+/* Hover pra qnd passar o mouse aparecer */
+.menu-dropdown:hover .dropdown {
+    display: flex; 
+}
+
+.dropdown li {
+    width: 100%;
+}
+
+.dropdown li a {
+    display: block; /* Ocupa toda a linha para facilitar o clique */
+    padding: 10px 20px;
+    transition: background-color 0.3s;
+}
+
+.dropdown li a:hover {
+    background-color: #333333; /* Fundo mais claro ao focar na categoria */
+    color: #ffffff;
+}
+
+/* =========================================
+   ESTILO DO CARROSSEL DE BANNER
+   ========================================= */
+   .carrossel-banner {
+    position: relative;
+    max-width: 100%;
+    height: 850px; /* Altura do banner - ajuste se achar necessário */
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.slide {
+    display: none; /* Esconde todas as imagens por padrão */
+    width: 100%;
+    height: 100%;
+}
+
+.slide.ativo {
+    display: block; /* Mostra apenas a imagem ativa */
+    animation: fade 1.5s; /* Efeito de transição suave */
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Serve meio q pra impedir a imagem de esticar ou achatar */
+    object-position: center; /* Foca no centro da capa do jogo */
+}
+
+.info-slide {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    border-left: 4px solid #ff4500;
+}
+
+.botao-carrossel {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.3s ease;
+    background-color: rgba(0,0,0,0.3);
+    border: none;
+    border-radius: 0 5px 5px 0;
+}
+
+.botao-carrossel.proximo {
+    right: 0;
+    border-radius: 5px 0 0 5px;
+}
+
+.botao-carrossel:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+
+/* Animação de Fade */
+@keyframes fade {
+    from {opacity: 0.4} 
+    to {opacity: 1}
+}
+
+/* ================= Conteúdo e Destaques ================= */
+.conteudo {
+    padding: 50px 5%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center; /* Centraliza tudo na tela */
+}
+.conteudo h1{
+    color: #2bff00;
+    margin-bottom: 20px;
+}
+.conteudo p{
+    margin-bottom: 30px;
+}
+.conteudo h2 {
+    font-size: 20px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Caixa cinza que envolve os jogos */
+.container {
+    background-color: #333333;
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center; /* Centraliza os itens dentro da caixa */
+    gap: 20px; /* Espaçamento entre os cartões */
+    width: 100%;
+    max-width: 1000px;
+    flex-wrap: wrap; /* Permite que os itens desçam em telas menores */
+}
+
+/* Cards dos Jogos */
+.itens {
+    width: 150px;
+    height: 220px;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #444;
+    transition: transform 0.3s ease;
+}
+
+.itens:hover {
+    transform: scale(1.05);
+}
+
+.itens a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.itens img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Serve pra os cover n esticarem e encaixar certinho no card */
+    display: block;
+}
+
+/* ================= Detalhes do Jogo ================= */
+.conteudo-selecao {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.container-detalhes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.coluna-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.caixa-foto {
+    width: 250px;
+    height: 350px;
+    border: 3px solid #2bff00;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.caixa-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caixa-peso {
+    background-color: #2bff00;
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.coluna-texto {
+    max-width: 500px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.caixa-descricao {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.botao-selecionar {
+    background-color: #2bff00;
+    color: #000;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.botao-selecionar:hover {
+    background-color: #127400;
+    color: #fff;
+}
+
+/* ================= Página de Assinatura (Formulário) ================= */
+
+.conteudo-formulario {
+    /* Centraliza o formulário no meio da tela (vertical e horizontalmente) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Ocupa pelo menos 80% da altura da tela */
+    padding: 40px 5%;
+}
+
+.conteudo-formulario h1 {
+    color: #2bff00;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.conteudo-formulario p {
+    margin-bottom: 30px;
+    font-size: 16px;
+    color: #ccc;
+    text-align: center;
+}
+
+/* Caixa principal do formulário */
+.container-form {
+    background-color: #333;
+    padding: 40px;
+    border-radius: 20px; /* Bordas bem arredondadas */
+    width: 100%;
+    max-width: 500px;
+    border: 3px solid #2bff00; /* Borda verde adicionada */
+    box-shadow: 0 0 25px rgba(43, 255, 0, 0.15); /* Leve brilho verde ao redor da caixa */
+}
+
+.container-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grupo-input label {
+    font-weight: bold;
+    color: #ffffff;
+    font-size: 15px;
+    margin-left: 5px; /* Leve recuo no texto para alinhar com a borda redonda */
+}
+
+/* Estilização das Caixas de Texto (Inputs) */
+.grupo-input input, 
+.grupo-input select {
+    padding: 15px 20px;
+    border: 1px solid #555;
+    border-radius: 15px; /* Bordas arredondadas nos campos de texto */
+    background-color: #1e1e1e; /* Fundo mais escuro para dar contraste */
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Efeito ao clicar nas caixas de texto */
+.grupo-input input:focus, 
+.grupo-input select:focus {
+    border-color: #2bff00;
+    background-color: #252525;
+    box-shadow: 0 0 8px rgba(43, 255, 0, 0.4); /* Brilho verde quando o usuário está a escrever */
+}
+
+/* Botão de Enviar */
+.botao-enviar {
+    background-color: #2bff00;
+    color: #000;
+    border: none;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 15px; /* Acompanha o arredondamento dos inputs */
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.botao-enviar:hover {
+    background-color: #127400;
+    color: #fff;
+    transform: translateY(-3px); /* Faz o botão "subir" ligeiramente ao passar o rato */
+}
+
+/* ================= Página de Suporte ================= */
+
+.conteudo-suporte {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Mantém o conteúdo bem centralizado na tela */
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.conteudo-suporte h1 {
+    color: #2bff00;
+    text-transform: uppercase;
+    font-size: 32px;
+}
+
+.caixa-contato {
+    padding: 40px;
+    max-width: 600px;
+    border-bottom: 5px solid #2bff00; /* Um detalhe sutil e clean na lateral */
+}
+
+.caixa-contato p {
+    font-size: 18px;
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Destacando o email e telefone */
+.caixa-contato .info-destaque {
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block; /* Faz a caixinha abraçar o texto */
+    width: 100%;
+}
+
+.caixa-contato .info-destaque strong {
+    color: #2bff00; /* Deixa a palavra "Email" e "Telefone" em verde */
+}
+
+.caixa-contato em {
+    font-size: 14px;
+    color: #ffffff
+}
